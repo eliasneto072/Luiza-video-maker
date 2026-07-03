@@ -1,23 +1,52 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './lib/auth';
+import ProtectedRoute from './components/painel/ProtectedRoute';
 import HomePage from './pages/HomePage';
+import LoginPage from './pages/painel/LoginPage';
+import MensagensPage from './pages/painel/MensagensPage';
+import GaleriasPage from './pages/painel/GaleriasPage';
 
 /**
  * Estrutura de rotas do site.
  *
  * Três frentes convivem no mesmo app:
- *   /            → site público (portfólio da Luiza)
- *   /painel/*    → painel administrativo (login da Luiza) — em breve
- *   /g/:slug     → galeria do cliente (link + senha) — em breve
+ *   /                   → site público (portfólio da Luiza)
+ *   /painel/login       → login do painel
+ *   /painel/mensagens   → gestão de mensagens (protegida)
+ *   /painel/galerias    → gestão de galerias (protegida)
+ *   /g/:slug            → galeria do cliente (link + senha) — em breve
  *
- * Por enquanto, apenas a home pública está montada; as demais rotas
- * serão adicionadas nos próximos passos.
+ * O AuthProvider envolve tudo para que o estado de autenticação esteja
+ * disponível nas rotas do painel.
  */
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Site público */}
+          <Route path="/" element={<HomePage />} />
+
+          {/* Painel */}
+          <Route path="/painel/login" element={<LoginPage />} />
+          <Route
+            path="/painel/mensagens"
+            element={
+              <ProtectedRoute>
+                <MensagensPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/painel/galerias"
+            element={
+              <ProtectedRoute>
+                <GaleriasPage />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }

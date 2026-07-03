@@ -77,4 +77,9 @@
       opacity: 0.5;
     }
   }
+
+  /* Input padrão dos formulários do painel (modais) */
+  .modal-input {
+    @apply w-full bg-white border border-ink/15 rounded-lg px-4 py-3 text-ink text-base placeholder:text-ink-soft/40 focus:outline-none focus:border-amber transition-colors;
+  }
 }
