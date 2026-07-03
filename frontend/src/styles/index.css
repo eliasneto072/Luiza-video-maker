@@ -30,3 +30,51 @@
     }
   }
 }
+
+@layer components {
+  /**
+   * Gradiente que funde a foto do hero no fundo escuro.
+   * Desktop: fusão pela esquerda (foto à direita da tela).
+   * Mobile: fusão vertical (foto cobrindo a tela toda).
+   */
+  .hero-photo-fade {
+    background:
+      linear-gradient(
+        90deg,
+        #0a0807 0%,
+        rgba(10, 8, 7, 0.8) 12%,
+        rgba(10, 8, 7, 0.3) 34%,
+        rgba(10, 8, 7, 0.06) 62%,
+        rgba(10, 8, 7, 0.28) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(10, 8, 7, 0.55) 0%,
+        transparent 20%,
+        transparent 68%,
+        rgba(10, 8, 7, 0.75) 100%
+      );
+  }
+
+  @media (max-width: 767px) {
+    .hero-photo-fade {
+      background: linear-gradient(
+        180deg,
+        rgba(10, 8, 7, 0.65) 0%,
+        rgba(10, 8, 7, 0.35) 30%,
+        rgba(10, 8, 7, 0.55) 60%,
+        rgba(10, 8, 7, 0.92) 100%
+      );
+    }
+  }
+
+  /* No mobile a foto fica mais discreta atrás do texto */
+  .hero-photo-wrap {
+    opacity: 1;
+  }
+  @media (max-width: 767px) {
+    .hero-photo-wrap {
+      opacity: 0.5;
+    }
+  }
+}

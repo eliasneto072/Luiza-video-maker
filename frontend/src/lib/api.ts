@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { InternalAxiosRequestConfig } from 'axios';
 
 /**
  * Cliente HTTP da aplicação.
@@ -33,7 +33,7 @@ export function getAdminToken(): string | null {
 }
 
 // Anexa o token de admin às requisições, quando presente.
-api.interceptors.request.use((config) => {
+api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
   const token = getAdminToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
