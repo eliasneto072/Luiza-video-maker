@@ -1,8 +1,12 @@
+import { Link } from 'react-router-dom';
 import { contact } from '../lib/content';
 
 /**
  * Rodapé do site.
- * Fecha a página com a marca e uma linha de contato essencial.
+ *
+ * Fecha a página com a marca e uma linha de contato essencial. Inclui um
+ * acesso discreto ao painel administrativo — visível para a Luiza, mas
+ * sem chamar a atenção dos visitantes.
  */
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -15,7 +19,16 @@ export default function Footer() {
       <span>
         {contact.location} · {contact.whatsappDisplay}
       </span>
-      <span>© {year} — Todos os direitos reservados</span>
+      <div className="flex items-center gap-4">
+        <span>© {year} — Todos os direitos reservados</span>
+        {/* Acesso discreto ao painel (para a Luiza) */}
+        <Link
+          to="/painel/login"
+          className="text-paper/25 hover:text-amber transition-colors normal-case tracking-normal"
+        >
+          Área da Luiza
+        </Link>
+      </div>
     </footer>
   );
 }
