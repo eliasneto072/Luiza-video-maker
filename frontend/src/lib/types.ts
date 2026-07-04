@@ -119,3 +119,33 @@ export interface ApiResponse<T> {
   message?: string;
   data: T;
 }
+
+/* ---------- Galeria pública (visão do cliente) ---------- */
+
+/** Informações básicas exibidas antes de desbloquear. */
+export interface GalleryPublicInfo {
+  title: string;
+  clientName: string;
+  expiresAt: string;
+  totalFiles: number;
+}
+
+/** Arquivo de galeria como o cliente o recebe (com URLs prontas). */
+export interface GalleryPublicFile {
+  id: string;
+  type: FileType;
+  fileName: string;
+  width: number | null;
+  height: number | null;
+  order: number;
+  url: string;
+  thumbnailUrl: string | null;
+}
+
+/** Conteúdo da galeria após o desbloqueio. */
+export interface GalleryPublicContent {
+  title: string;
+  clientName: string;
+  expiresAt: string;
+  files: GalleryPublicFile[];
+}

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './lib/auth';
 import ProtectedRoute from './components/painel/ProtectedRoute';
 import HomePage from './pages/HomePage';
+import GaleriaPage from './pages/GaleriaPage';
 import LoginPage from './pages/painel/LoginPage';
 import MensagensPage from './pages/painel/MensagensPage';
 import GaleriasPage from './pages/painel/GaleriasPage';
@@ -29,6 +30,9 @@ export default function App() {
         <Routes>
           {/* Site público */}
           <Route path="/" element={<HomePage />} />
+
+          {/* Galeria do cliente (link + senha) */}
+          <Route path="/g/:slug" element={<GaleriaPage />} />
 
           {/* Painel */}
           <Route path="/painel/login" element={<LoginPage />} />
