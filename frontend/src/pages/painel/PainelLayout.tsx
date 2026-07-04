@@ -13,6 +13,8 @@ import { useAuth } from '../../lib/auth';
 const navItems = [
   { to: '/painel/mensagens', label: 'Mensagens' },
   { to: '/painel/galerias', label: 'Galerias' },
+  { to: '/painel/trabalhos', label: 'Trabalhos' },
+  { to: '/painel/depoimentos', label: 'Depoimentos' },
 ];
 
 export default function PainelLayout({ children }: { children: ReactNode }) {

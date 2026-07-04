@@ -73,6 +73,32 @@ export interface GalleryDetail extends Gallery {
   files: GalleryFile[];
 }
 
+/** Trabalho em destaque (portfólio). */
+export interface Portfolio {
+  id: string;
+  title: string;
+  category: string;
+  videoUrl: string | null;
+  coverImage: string | null;
+  coverUrl: string | null; // URL temporária da capa (gerada pela API)
+  order: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Depoimento de cliente. */
+export interface Testimonial {
+  id: string;
+  author: string;
+  role: string | null;
+  content: string;
+  order: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 /** Envelope padrão de resposta da API. */
 export interface ApiResponse<T> {
   success: boolean;

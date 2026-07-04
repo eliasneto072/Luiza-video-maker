@@ -5,6 +5,8 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/painel/LoginPage';
 import MensagensPage from './pages/painel/MensagensPage';
 import GaleriasPage from './pages/painel/GaleriasPage';
+import TrabalhosPage from './pages/painel/TrabalhosPage';
+import DepoimentosPage from './pages/painel/DepoimentosPage';
 
 /**
  * Estrutura de rotas do site.
@@ -42,6 +44,22 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <GaleriasPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/painel/trabalhos"
+            element={
+              <ProtectedRoute>
+                <TrabalhosPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/painel/depoimentos"
+            element={
+              <ProtectedRoute>
+                <DepoimentosPage />
               </ProtectedRoute>
             }
           />
