@@ -92,6 +92,21 @@ model Testimonial {
   @@map("testimonials")
 }
 
+model InstagramPost {
+  id         String   @id @default(uuid())
+  postUrl    String   @map("post_url") // link do post/reel no Instagram
+  caption    String? // legenda curta exibida no hover
+  coverImage String   @map("cover_image") // imagem de capa (obrigatória)
+  likes      String? // curtidas exibidas (texto livre, ex.: "1.2k")
+  order      Int      @default(0) // ordem de exibição
+  active     Boolean  @default(true) // controla se aparece no site
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([active, order])
+  @@map("instagram_posts")
+}
+
 // ===========================================
 //  GALERIA (entrega de material ao cliente)
 // ===========================================

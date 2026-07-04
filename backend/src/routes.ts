@@ -6,6 +6,7 @@ import { galleriesPublicRoutes } from './modules/galleries/galleries.public.rout
 import { maintenanceRoutes } from './modules/maintenance/maintenance.routes';
 import { portfolioRoutes } from './modules/portfolio/portfolio.routes';
 import { testimonialsRoutes } from './modules/testimonials/testimonials.routes';
+import { instagramRoutes } from './modules/instagram/instagram.routes';
 
 /**
  * Agregador central de rotas.
@@ -30,6 +31,7 @@ routes.use('/galleries', galleriesRoutes);
 routes.use('/g', galleriesPublicRoutes);
 routes.use('/portfolio', portfolioRoutes);
 routes.use('/testimonials', testimonialsRoutes);
+routes.use('/instagram', instagramRoutes);
 routes.use('/maintenance', maintenanceRoutes);
 
 export { routes };
