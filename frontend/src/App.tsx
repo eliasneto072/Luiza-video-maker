@@ -7,6 +7,7 @@ import MensagensPage from './pages/painel/MensagensPage';
 import GaleriasPage from './pages/painel/GaleriasPage';
 import TrabalhosPage from './pages/painel/TrabalhosPage';
 import DepoimentosPage from './pages/painel/DepoimentosPage';
+import InstagramPage from './pages/painel/InstagramPage';
 
 /**
  * Estrutura de rotas do site.
@@ -60,6 +61,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <DepoimentosPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/painel/instagram"
+            element={
+              <ProtectedRoute>
+                <InstagramPage />
               </ProtectedRoute>
             }
           />

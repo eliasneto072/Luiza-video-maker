@@ -99,6 +99,20 @@ export interface Testimonial {
   updatedAt: string;
 }
 
+/** Post do Instagram selecionado para o site. */
+export interface InstagramPost {
+  id: string;
+  postUrl: string;
+  caption: string | null;
+  coverImage: string;
+  coverUrl: string | null; // URL temporária da capa (gerada pela API)
+  likes: string | null;
+  order: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 /** Envelope padrão de resposta da API. */
 export interface ApiResponse<T> {
   success: boolean;

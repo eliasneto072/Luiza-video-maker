@@ -15,6 +15,7 @@ const navItems = [
   { to: '/painel/galerias', label: 'Galerias' },
   { to: '/painel/trabalhos', label: 'Trabalhos' },
   { to: '/painel/depoimentos', label: 'Depoimentos' },
+  { to: '/painel/instagram', label: 'Instagram' },
 ];
 
 export default function PainelLayout({ children }: { children: ReactNode }) {
