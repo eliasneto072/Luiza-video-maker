@@ -1,15 +1,17 @@
 import { useEffect, useState, useCallback, ChangeEvent } from 'react';
 import { api } from '../../lib/api';
 import PainelLayout from './PainelLayout';
+import ImageCropper from '../../components/ImageCropper';
+import { useCoverCropper } from '../../lib/useCoverCropper';
 import type { InstagramPost } from '../../lib/types';
 
 /**
  * Página de posts do Instagram no painel.
  *
  * A Luiza seleciona quais posts aparecem no site: cola o link do post,
- * envia a imagem de capa e (opcionalmente) uma legenda e a contagem de
- * curtidas. O site exibe esses posts na grade da seção "Instagram",
- * levando ao post real ao clicar.
+ * envia a imagem de capa (com editor de recorte 1:1) e, opcionalmente,
+ * uma legenda e a contagem de curtidas. O site exibe esses posts na grade
+ * da seção "Instagram", levando ao post real ao clicar.
  */
 export default function InstagramPage() {
   const [items, setItems] = useState<InstagramPost[]>([]);
@@ -178,7 +180,7 @@ function PostCard({
   );
 }
 
-/** Modal de criação/edição de post. */
+/** Modal de criação/edição de post — com editor de recorte de capa (1:1). */
 function PostModal({
   item,
   onClose,
@@ -193,7 +195,7 @@ function PostModal({
   const [caption, setCaption] = useState(item?.caption ?? '');
   const [likes, setLikes] = useState(item?.likes ?? '');
   const [order, setOrder] = useState(String(item?.order ?? 0));
-  const [coverFile, setCoverFile] = useState<File | null>(null);
+  const cover = useCoverCropper();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -202,7 +204,7 @@ function PostModal({
       setError('O link do post é obrigatório.');
       return;
     }
-    if (!isEdit && !coverFile) {
+    if (!isEdit && !cover.file) {
       setError('Envie a imagem de capa do post.');
       return;
     }
@@ -214,7 +216,7 @@ function PostModal({
     form.append('order', order);
     if (caption) form.append('caption', caption);
     if (likes) form.append('likes', likes);
-    if (coverFile) form.append('cover', coverFile);
+    if (cover.file) form.append('cover', cover.file);
 
     try {
       if (isEdit) {
@@ -270,14 +272,21 @@ function PostModal({
           />
         </Field>
         <Field label={`Capa do post ${isEdit ? '(deixe vazio para manter)' : '(obrigatória)'}`}>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              setCoverFile(e.target.files?.[0] ?? null)
-            }
-            className="modal-input file:mr-3 file:rounded-full file:border-0 file:bg-amber/15 file:text-amber-deep file:px-4 file:py-1 file:text-sm"
-          />
+          <div className="flex items-center gap-3">
+            {cover.preview && (
+              <img
+                src={cover.preview}
+                alt="Prévia"
+                className="w-16 h-16 rounded-lg object-cover border border-ink/10 shrink-0"
+              />
+            )}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={cover.onSelectFile}
+              className="modal-input file:mr-3 file:rounded-full file:border-0 file:bg-amber/15 file:text-amber-deep file:px-4 file:py-1 file:text-sm"
+            />
+          </div>
         </Field>
 
         {error && <p className="text-[#c0564a] text-sm">{error}</p>}
@@ -298,6 +307,17 @@ function PostModal({
           </button>
         </div>
       </div>
+
+      {/* Editor de recorte da capa (proporção quadrada 1:1) */}
+      {cover.editing && (
+        <ImageCropper
+          imageSrc={cover.editing.src}
+          aspect={1}
+          fileName={cover.editing.name}
+          onCancel={cover.cancel}
+          onConfirm={cover.confirm}
+        />
+      )}
     </ModalShell>
   );
 }

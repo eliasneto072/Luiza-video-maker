@@ -1,6 +1,8 @@
 import { useEffect, useState, useCallback, ChangeEvent } from 'react';
 import { api } from '../../lib/api';
 import PainelLayout from './PainelLayout';
+import ImageCropper from '../../components/ImageCropper';
+import { useCoverCropper } from '../../lib/useCoverCropper';
 import type { Portfolio } from '../../lib/types';
 
 /**
@@ -8,7 +10,8 @@ import type { Portfolio } from '../../lib/types';
  *
  * A Luiza gerencia aqui os trabalhos em destaque do site: adicionar,
  * editar, reordenar (via campo de ordem), mostrar/ocultar e excluir.
- * Cada trabalho pode ter uma capa (imagem) e/ou um link de vídeo (reel).
+ * Cada trabalho pode ter uma capa (imagem, com editor de recorte 16:10)
+ * e/ou um link de vídeo (reel).
  */
 export default function TrabalhosPage() {
   const [items, setItems] = useState<Portfolio[]>([]);
@@ -177,7 +180,7 @@ function TrabalhoCard({
   );
 }
 
-/** Modal de criação/edição de trabalho. */
+/** Modal de criação/edição de trabalho — com editor de recorte de capa (16:10). */
 function TrabalhoModal({
   item,
   onClose,
@@ -192,7 +195,7 @@ function TrabalhoModal({
   const [category, setCategory] = useState(item?.category ?? '');
   const [videoUrl, setVideoUrl] = useState(item?.videoUrl ?? '');
   const [order, setOrder] = useState(String(item?.order ?? 0));
-  const [coverFile, setCoverFile] = useState<File | null>(null);
+  const cover = useCoverCropper();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -209,7 +212,7 @@ function TrabalhoModal({
     form.append('category', category);
     form.append('order', order);
     if (videoUrl) form.append('videoUrl', videoUrl);
-    if (coverFile) form.append('cover', coverFile);
+    if (cover.file) form.append('cover', cover.file);
 
     try {
       if (isEdit) {
@@ -265,14 +268,21 @@ function TrabalhoModal({
           />
         </Field>
         <Field label={`Capa ${isEdit ? '(deixe vazio para manter a atual)' : '(imagem)'}`}>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              setCoverFile(e.target.files?.[0] ?? null)
-            }
-            className="modal-input file:mr-3 file:rounded-full file:border-0 file:bg-amber/15 file:text-amber-deep file:px-4 file:py-1 file:text-sm"
-          />
+          <div className="flex items-center gap-3">
+            {cover.preview && (
+              <img
+                src={cover.preview}
+                alt="Prévia"
+                className="w-20 h-[50px] rounded-lg object-cover border border-ink/10 shrink-0"
+              />
+            )}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={cover.onSelectFile}
+              className="modal-input file:mr-3 file:rounded-full file:border-0 file:bg-amber/15 file:text-amber-deep file:px-4 file:py-1 file:text-sm"
+            />
+          </div>
         </Field>
 
         {error && <p className="text-[#c0564a] text-sm">{error}</p>}
@@ -293,11 +303,22 @@ function TrabalhoModal({
           </button>
         </div>
       </div>
+
+      {/* Editor de recorte da capa (proporção 16:10 do card de trabalho) */}
+      {cover.editing && (
+        <ImageCropper
+          imageSrc={cover.editing.src}
+          aspect={16 / 10}
+          fileName={cover.editing.name}
+          onCancel={cover.cancel}
+          onConfirm={cover.confirm}
+        />
+      )}
     </ModalShell>
   );
 }
 
-/* ---------- UI auxiliar (mesmo padrão da página de galerias) ---------- */
+/* ---------- UI auxiliar ---------- */
 
 function ModalShell({
   title,

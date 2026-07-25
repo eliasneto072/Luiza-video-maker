@@ -7,6 +7,9 @@
 
 FROM node:20-alpine
 
+# OpenSSL é exigido pelo Prisma (a imagem alpine não o inclui por padrão).
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
 # Instala todas as dependências (inclui devDependencies)

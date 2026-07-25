@@ -7,6 +7,9 @@
 # ---------- Estágio 1: Build ----------
 FROM node:20-alpine AS builder
 
+# OpenSSL é exigido pelo Prisma (a imagem alpine não o inclui por padrão).
+RUN apk add --no-cache openssl
+
 WORKDIR /app
 
 # Instala dependências (inclui devDependencies para compilar)
@@ -24,6 +27,9 @@ RUN npm run build
 
 # ---------- Estágio 2: Produção ----------
 FROM node:20-alpine AS production
+
+# OpenSSL também é necessário em runtime (migrate deploy + engine do Prisma).
+RUN apk add --no-cache openssl
 
 WORKDIR /app
 
