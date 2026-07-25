@@ -1,0 +1,23 @@
+{
+  // Configuração dedicada à compilação do seed para produção.
+  //
+  // O build principal (tsconfig.json) tem rootDir "./src" e, por isso, não
+  // inclui prisma/seed.ts. Para rodar o seed em produção com `node` (sem
+  // depender do tsx, que é ferramenta de desenvolvimento), compilamos o
+  // seed separadamente com este arquivo:
+  //
+  //   tsc -p tsconfig.seed.json   →   gera dist/prisma/seed.js
+  //
+  // Assim o container de produção roda `node dist/prisma/seed.js`.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "./dist",
+    "noEmit": false
+  },
+  "include": ["prisma/seed.ts"],
+  // O tsconfig.json base exclui "prisma/seed.ts" (para o build principal
+  // não compilá-lo). Aqui precisamos do oposto — então sobrescrevemos o
+  // exclude herdado (exclude do filho SUBSTITUI o do pai, não mescla).
+  "exclude": ["node_modules", "dist"]
+}

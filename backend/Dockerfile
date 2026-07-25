@@ -24,6 +24,10 @@ RUN npx prisma generate
 COPY . .
 RUN npm run build
 
+# Compila o seed separadamente (fica em dist/prisma/seed.js).
+# Assim ele roda em produção com `node`, sem precisar do tsx.
+RUN npm run build:seed
+
 
 # ---------- Estágio 2: Produção ----------
 FROM node:20-alpine AS production
@@ -48,5 +52,9 @@ COPY --from=builder /app/dist ./dist
 
 EXPOSE 3333
 
-# Aplica as migrations pendentes e sobe a API
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/server.js"]
+# Sobe a aplicação em produção:
+#   1. aplica as migrations pendentes
+#   2. roda o seed compilado (idempotente — garante a conta de acesso)
+#   3. inicia a API
+# Tudo com `node` puro, sem ferramentas de desenvolvimento.
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/prisma/seed.js && node dist/server.js"]

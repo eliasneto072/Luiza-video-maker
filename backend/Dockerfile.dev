@@ -25,5 +25,6 @@ RUN npx prisma generate
 
 EXPOSE 3333
 
-# Aplica migrations e sobe a API com hot-reload
-CMD ["sh", "-c", "npx prisma migrate deploy && npm run dev"]
+# Aplica migrations, roda o seed (idempotente) e sobe a API com hot-reload.
+# Em desenvolvimento o tsx está disponível, então o seed roda direto do .ts.
+CMD ["sh", "-c", "npx prisma migrate deploy && npm run db:seed && npm run dev"]

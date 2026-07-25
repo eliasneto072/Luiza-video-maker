@@ -1,6 +1,6 @@
+import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
-import 'dotenv/config';
 
 /**
  * Seed do banco de dados.
@@ -9,8 +9,10 @@ import 'dotenv/config';
  * dados de exemplo de portfólio e depoimentos, úteis para visualizar o
  * site populado em desenvolvimento.
  *
- * É idempotente: usa `upsert`/checagens para não duplicar registros
- * caso seja executado mais de uma vez.
+ * É idempotente: usa `upsert`/checagens para não duplicar registros caso
+ * seja executado mais de uma vez. Por isso é seguro rodá-lo na subida do
+ * container a cada deploy — garante que exista a conta de acesso mesmo
+ * num banco novo, sem afetar dados já existentes.
  *
  * Execute com: npm run db:seed
  */
@@ -45,26 +47,10 @@ async function main() {
   if (portfolioCount === 0) {
     await prisma.portfolio.createMany({
       data: [
-        {
-          title: 'O sim de Marina & João',
-          category: 'Casamento',
-          order: 1,
-        },
-        {
-          title: 'Residência V.',
-          category: 'Imobiliário',
-          order: 2,
-        },
-        {
-          title: 'Best Friend',
-          category: 'Petshop',
-          order: 3,
-        },
-        {
-          title: 'Classe 2025',
-          category: 'Formatura',
-          order: 4,
-        },
+        { title: 'O sim de Marina & João', category: 'Casamento', order: 1 },
+        { title: 'Residência V.', category: 'Imobiliário', order: 2 },
+        { title: 'Best Friend', category: 'Petshop', order: 3 },
+        { title: 'Classe 2025', category: 'Formatura', order: 4 },
       ],
     });
     console.log('✅ Portfólio de exemplo criado (4 itens)');
@@ -110,8 +96,8 @@ async function main() {
 }
 
 main()
-  .catch((error) => {
-    console.error('❌ Erro ao executar o seed:', error);
+  .catch((e) => {
+    console.error('❌ Erro no seed:', e);
     process.exit(1);
   })
   .finally(async () => {
